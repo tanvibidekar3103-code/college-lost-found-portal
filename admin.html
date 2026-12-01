@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Master History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f2f5; padding: 30px; margin: 0; color: #333; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width: 1300px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 25px; }
+        
+        /* 🌟 Stats Boxes (Clickable now) 🌟 */
+        .admin-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 35px; }
+        .stat-box { 
+            background: white; padding: 15px; border-radius: 12px; text-align: center; 
+            border: 1px solid #edf2f7; box-shadow: 0 4px 6px rgba(0,0,0,0.02); 
+            cursor: pointer; transition: 0.3s; 
+        }
+        .stat-box:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .stat-box h3 { font-size: 11px; color: #718096; text-transform: uppercase; margin-bottom: 5px; pointer-events: none; }
+        .stat-box p { font-size: 26px; font-weight: 800; margin: 0; pointer-events: none; }
+        
+        .c-total { border-bottom: 4px solid #3182ce; color: #3182ce; }
+        .c-pending { border-bottom: 4px solid #dd6b20; color: #dd6b20; }
+        .c-approved { border-bottom: 4px solid #38a169; color: #38a169; }
+        .c-claimed { border-bottom: 4px solid #805ad5; color: #805ad5; }
+        .c-rejected { border-bottom: 4px solid #e53e3e; color: #e53e3e; }
+
+        .active-filter { background: #f7fafc; border: 2px solid #6c5ce7 !important; }
+
+        .section-title { font-size: 18px; font-weight: 700; margin: 30px 0 15px 0; color: #2d3748; }
+        
+        .table-container { overflow-x: auto; background: #fff; border-radius: 10px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f7fafc; color: #4a5568; font-size: 12px; text-transform: uppercase; padding: 15px; text-align: left; border-bottom: 2px solid #edf2f7; }
+        td { padding: 15px; border-bottom: 1px solid #edf2f7; font-size: 14px; }
+        
+        .user-pill { background: #ebf4ff; color: #2b6cb0; padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 12px; }
+        .status-pill { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .s-pending { background: #fffaf0; color: #9c4221; }
+        .s-approved { background: #f0fff4; color: #22543d; }
+        .s-claimed { background: #ebf8ff; color: #2a4365; }
+        .s-rejected { background: #fff5f5; color: #822727; }
+
+        .btn { padding: 7px 12px; text-decoration: none; border-radius: 6px; color: white; font-size: 11px; font-weight: 700; transition: 0.2s; border: none; cursor: pointer; display: inline-block; margin-right: 2px; }
+        .btn-approve { background: #38a169; }
+        .btn-reject { background: #ed8936; }
+        .btn-delete { background: #e53e3e; }
+        .btn-claim { background: #3182ce; }
+        .btn:hover { opacity: 0.8; }
+        .logout { background: #e53e3e; color: white; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>🛡️ Admin Master Control Panel</h2>
+            <a href="/logout" class="logout">Logout</a>
+        </div>
+        
+        <div class="admin-stats">
+            <div class="stat-box c-total" onclick="filterTable('All', this)">
+                <h3>Total Reports</h3>
+                <p>{{ stats.total }}</p>
+            </div>
+            <div class="stat-box c-pending" onclick="filterTable('Pending', this)">
+                <h3>Pending</h3>
+                <p>{{ stats.pending }}</p>
+            </div>
+            <div class="stat-box c-approved" onclick="filterTable('Approved', this)">
+                <h3>Approved</h3>
+                <p>{{ stats.approved }}</p>
+            </div>
+            <div class="stat-box c-claimed" onclick="filterTable('Claimed', this)">
+                <h3>Claimed</h3>
+                <p>{{ stats.claimed }}</p>
+            </div>
+            <div class="stat-box c-rejected" onclick="filterTable('Rejected', this)">
+                <h3>Rejected</h3>
+                <p>{{ stats.rejected }}</p>
+            </div>
+        </div>
+
+        <div class="section-title" id="table-heading">📜 Showing: All Entries</div>
+        
+        <div class="table-container">
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>Reported By</th>
+                        <th>Item Name</th>
+                        <th>Type</th>
+                        <th>Secret Mark</th>
+                        <th>Status</th>
+                        <th>Quick Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item, user_name in items %}
+                    <tr class="item-row" data-status="{{ item.status }}">
+                        <td><span class="user-pill">{{ user_name }}</span></td>
+                        <td><strong>{{ item.item_name }}</strong><br><small style="color: #718096;">{{ item.category }}</small></td>
+                        <td>
+                            <span style="color: {% if item.report_type == 'Found' %}#38a169{% else %}#e53e3e{% endif %}; font-weight: 700;">
+                                {{ item.report_type }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if item.report_type == 'Found' %}
+                                <code style="background: #fff3cd; color: #856404; padding: 2px 5px; border-radius: 4px;">{{ item.secret_info }}</code>
+                            {% else %}
+                                <span style="color: #cbd5e0;">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="status-pill s-{{ item.status|lower }}">{{ item.status }}</span>
+                        </td>
+                        <td>
+                            {% if item.status == 'Pending' %}
+                                <a href="/update_status/{{ item.id }}/Approved" class="btn btn-approve">Approve</a>
+                            {% elif item.status == 'Approved' %}
+                                <a href="/update_status/{{ item.id }}/Claimed" class="btn btn-claim">Claimed</a>
+                            {% endif %}
+                            
+                            <a href="/update_status/{{ item.id }}/Rejected" class="btn btn-reject">Reject</a>
+                            <a href="/delete_item/{{ item.id }}" class="btn btn-delete" onclick="return confirm('Delete permanently?')">🗑️</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function filterTable(status, element) {
+            // १. सर्व डब्यांवरून 'active' स्टाईल काढा
+            document.querySelectorAll('.stat-box').forEach(box => {
+                box.classList.remove('active-filter');
+            });
+            // २. क्लिक केलेल्या डब्याला स्टाईल द्या
+            if(status !== 'All') element.classList.add('active-filter');
+
+            // ३. टेबल हेडिंग बदला
+            document.getElementById('table-heading').innerText = "📜 Showing: " + status + " Entries";
+
+            // ४. टेबल रोज (Rows) फिल्टर करा
+            const rows = document.querySelectorAll('.item-row');
+            rows.forEach(row => {
+                const rowStatus = row.getAttribute('data-status');
+                if (status === 'All' || rowStatus === status) {
+                    row.style.display = ""; // दाखवा
+                } else {
+                    row.style.display = "none"; // लपवा
+                }
+            });
+        }
+    </script>
+</body>
+</html>

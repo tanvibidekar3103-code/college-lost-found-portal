@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-card" style="max-width: 500px;">
+        <h2>Report Details 📝</h2>
+        <form action="" method="POST" enctype="multipart/form-data">
+            <input type="text" name="item_name" placeholder="What did you lose?" required>
+            
+            <label style="display:block; text-align:left; font-size:14px; margin-top:10px;">Upload Image (Optional):</label>
+            <input type="file" name="item_image" accept="image/*" style="border:none; padding:0;">
+
+            <select name="category">
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Personal">Personal Belongings</option>
+            </select>
+            <textarea name="description" placeholder="Describe the item (color, location etc.)" rows="4" required></textarea>
+            <button type="submit">Submit Report</button>
+        </form>
+        <br>
+        <a href="/dashboard">⬅️ Back to Dashboard</a>
+    </div>
+</body>
+</html>

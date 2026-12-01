@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - College Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541339907198-e08759dfc3ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo-container { display: flex; align-items: center; justify-content: center; gap: 15px; text-decoration: none; margin-bottom: 25px; }
+        .logo-icon-box { width: 50px; height: 50px; background: #00b894; border-radius: 15px; display: flex; justify-content: center; align-items: center; position: relative; box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4); }
+        .logo-key { width: 15px; height: 15px; border: 3.5px solid white; border-radius: 50%; position: relative; }
+        .logo-key::before { content: ''; position: absolute; width: 12px; height: 3.5px; background: white; top: 50%; right: -10px; transform: translateY(-50%); }
+        .logo-text-group { text-align: left; }
+        .logo-main-text { font-size: 24px; font-weight: 700; color: #2d3436; letter-spacing: -1px; line-height: 1; }
+        .logo-main-text span { color: #00b894; }
+        .logo-sub-text { font-size: 10px; font-weight: 600; color: #636e72; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+
+        h2 { color: #2d3436; margin-bottom: 5px; font-size: 22px; }
+        p.subtitle { color: #636e72; font-size: 14px; margin-bottom: 25px; }
+        
+        input { width: 100%; padding: 14px 18px; margin: 10px 0; border: 2px solid #f1f2f6; border-radius: 12px; outline: none; transition: 0.3s; font-size: 14px; background: #fdfdfd; }
+        input:focus { border-color: #00b894; background: white; box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.1); }
+        
+        button { width: 100%; background: #00b894; color: white; padding: 14px; margin-top: 15px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.3s; }
+        button:hover { background: #009688; transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0, 184, 148, 0.3); }
+        
+        .error { color: #d63031; background: #ff767520; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 15px; border: 1px solid #ff767550; }
+        .bottom-link { margin-top: 25px; display: block; font-size: 14px; color: #636e72; text-decoration: none; }
+        .bottom-link span { color: #00b894; font-weight: 600; }
+        .bottom-link:hover span { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="logo-container">
+            <div class="logo-icon-box">
+                <div class="logo-key"></div>
+            </div>
+            <div class="logo-text-group">
+                <div class="logo-main-text">Campus<span>Found</span></div>
+                <div class="logo-sub-text">Student Register</div>
+            </div>
+        </div>
+
+        <h2>Create Account 🎓</h2>
+        <p class="subtitle">Join the college network</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/signup" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="College Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <button type="submit">Sign Up Now</button>
+        </form>
+
+        <a href="/login" class="bottom-link">Already have an account? <span>Login here</span></a>
+    </div>
+
+</body>
+</html>

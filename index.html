@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFound - College Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        /* Hero Section Background */
+        .hero-section {
+            height: 100vh;
+            width: 100%;
+            background-color: #3b424a; /* जर फोटो लोड नाही झाला तर हा ग्रे रंग दिसेल */
+            background-image: linear-gradient(rgba(44, 62, 80, 0.8), rgba(0, 0, 0, 0.8)), url('/static/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 🌟 NEW LOGO CSS FOR INDEX PAGE 🌟 */
+        .logo-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon-box { width: 45px; height: 45px; background: #6c5ce7; border-radius: 12px; display: flex; justify-content: center; align-items: center; position: relative; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.4); }
+        .logo-key { width: 14px; height: 14px; border: 3px solid white; border-radius: 50%; position: relative; }
+        .logo-key::before { content: ''; position: absolute; width: 10px; height: 3px; background: white; top: 50%; right: -8px; transform: translateY(-50%); }
+        .logo-text-group { text-align: left; }
+        .logo-main-text { font-size: 26px; font-weight: 700; color: white; letter-spacing: -1px; line-height: 1; }
+        .logo-main-text span { color: #f1c40f; } /* Yellow color for 'Found' to look good on dark BG */
+        
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+        .nav-links a:hover { color: #f1c40f; }
+        
+        .btn-login { background: #3498db; padding: 8px 20px; border-radius: 20px; color: white !important; transition: 0.3s; }
+        .btn-login:hover { background: #2980b9; transform: scale(1.05); }
+
+        /* Main Hero Content */
+        .badge { background: rgba(241, 196, 15, 0.2); color: #f1c40f; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 20px; border: 1px solid rgba(241, 196, 15, 0.4); }
+        h1 { font-size: 4rem; font-weight: 700; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); line-height: 1.2; }
+        p { font-size: 1.1rem; max-width: 600px; margin-bottom: 35px; color: #ddd; line-height: 1.6; }
+        
+        /* Action Buttons */
+        .cta-buttons { display: flex; gap: 15px; }
+        .cta-btn { padding: 12px 30px; font-size: 1rem; font-weight: 600; text-decoration: none; border-radius: 25px; transition: all 0.3s ease; }
+        .btn-primary { background: #27ae60; color: white; }
+        .btn-primary:hover { background: #219150; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3); }
+        
+        .btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 2px solid white; backdrop-filter: blur(5px); }
+        .btn-secondary:hover { background: white; color: #2c3e50; transform: translateY(-3px); }
+
+        .footer { position: absolute; bottom: 20px; color: rgba(255,255,255,0.5); font-size: 12px; text-align: center; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        
+        <nav class="navbar">
+            <a href="/" class="logo-container">
+                <div class="logo-icon-box">
+                    <div class="logo-key"></div>
+                </div>
+                <div class="logo-text-group">
+                    <div class="logo-main-text">Campus<span>Found</span></div>
+                </div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/signup">Register</a>
+                <a href="/login" class="btn-login">Login to Portal</a>
+            </div>
+        </nav>
+
+        <span class="badge">College Lost & Found Project</span>
+        <h1>Lost It? <br> Let's Find It Together.</h1>
+        <p>The official digital portal for college campus. Securely report lost items, search through found belongings, and claim what is rightfully yours.</p>
+        
+        <div class="cta-buttons">
+            <a href="/signup" class="cta-btn btn-primary">Create Account</a>
+            <a href="/login" class="cta-btn btn-secondary">Report an Item</a>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Lost & Found Portal | Developed by Tanvi Bidekar
+        </div>
+
+    </div>
+
+</body>
+</html>

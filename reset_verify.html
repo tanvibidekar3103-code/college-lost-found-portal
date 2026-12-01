@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Security Question</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; margin-bottom: 20px; text-align: center; }
+        label { display: block; margin-top: 15px; color: #576574; font-weight: 600; font-size: 0.9rem; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .btn { width: 100%; padding: 12px; background: #e67e22; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 25px; transition: 0.3s; }
+        .btn:hover { background: #d35400; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Account Recovery</h2>
+        <p style="font-size: 0.85rem; color: #7f8c8d;">Hi {{ user.name }}, please answer your security question to reset your password.</p>
+        
+        <form action="/reset_password/{{ user.id }}" method="POST">
+            <label>Security Question:</label>
+            <p style="padding: 10px; background: #f8f9fa; border-radius: 5px; margin-top: 5px; font-style: italic;">{{ user.security_question }}</p>
+
+            <label>Your Answer:</label>
+            <input type="text" name="answer" placeholder="Enter your secret answer" required>
+
+            <label>New Password:</label>
+            <input type="password" name="new_password" placeholder="Enter new password" required>
+
+            <button type="submit" class="btn">Reset Password</button>
+        </form>
+    </div>
+</body>
+</html>
